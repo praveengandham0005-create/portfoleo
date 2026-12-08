@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Praveen Gandham — Developer & Data Analyst Portfolio
 
-## Getting Started
+A modern, responsive dark-themed personal portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Dark Navy & Neon Accent Theme**: `#080B14` canvas with electric purple and cyan highlights, glassmorphic cards, and subtle gradient borders.
+- **Sticky Navigation**: Active section highlighting, smooth scrolling, resume download CTA, and an accessible mobile drawer.
+- **Interactive Hero**: Animated role switcher (`Aspiring Data Analyst`, `Python Developer`, `SQL Developer`, `Data Enthusiast`) paired with a live Python/Snowflake SQL workspace preview.
+- **Configurable Content Architecture**: All personal details, skills, projects, education, and certifications live in `src/data/portfolio.ts`.
+- **Validated Contact Form**: Client-side validation with transparent backend configuration detection via `NEXT_PUBLIC_CONTACT_ENDPOINT`.
+- **SEO & Accessibility Ready**: Open Graph metadata, semantic HTML landmarks, skip-to-content link, `robots.ts`, and `sitemap.ts`.
+
+## Project Structure
+
+```text
+src/
+├── app/
+│   ├── globals.css          # Tailwind CSS v4 & dark theme base styles
+│   ├── layout.tsx           # Fonts, SEO & Open Graph metadata
+│   ├── page.tsx             # Main single-page portfolio assembly
+│   ├── robots.ts            # Robots metadata route
+│   └── sitemap.ts           # Sitemap metadata route
+├── components/              # Reusable UI primitives (Navbar, Footer, Cards, Buttons)
+├── data/
+│   └── portfolio.ts         # Central editable portfolio content & links
+├── hooks/                   # Custom React hooks (useActiveSection, useTypewriter, useScrolled)
+├── sections/                # Page sections (Hero, About, Skills, Projects, Education, Certifications, Contact)
+└── utils/                   # Classname helper & contact form validation
+public/
+├── images/projects/         # Project dashboard visuals
+└── Praveen_Gandham_Resume.pdf
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting Started Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+3. **Optional Environment Variables**:
+   Copy `.env.example` to `.env.local` if you want to configure a contact form endpoint (e.g., Formspree) or a production `NEXT_PUBLIC_SITE_URL`:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## Production Build Verification
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+This project uses Vercel's default Next.js configuration with zero custom server requirements:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub, GitLab, or Bitbucket.
+2. Import the repository in [Vercel](https://vercel.com/new).
+3. Keep the default Framework Preset (**Next.js**) and build command (`npm run build`).
+4. (Optional) Add `NEXT_PUBLIC_CONTACT_ENDPOINT` and `NEXT_PUBLIC_SITE_URL` in Vercel **Project Settings → Environment Variables**.
+5. Click **Deploy**.
